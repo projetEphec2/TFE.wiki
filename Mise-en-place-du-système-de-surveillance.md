@@ -46,7 +46,7 @@ php_value date.timezone Europe/Riga
 
 ![ce](https://github.com/projetEphec2/TFE/blob/master/annexes/zabbixServer.PNG)
 
-## C- Configurer le stimulateur cardiaque ( pacemaker, corosync et failover)
+## B- Configurer le stimulateur cardiaque ( pacemaker, corosync et failover)
 
 Pour optimiser les requêtes DNS et éviter les faux positifs, nous devons configurer notre /etc/hosts
 ![r](https://github.com/projetEphec2/TFE/blob/master/annexes/configuration%20des%20noeuds.PNG)
