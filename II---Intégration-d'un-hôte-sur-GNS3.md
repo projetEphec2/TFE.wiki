@@ -2,6 +2,11 @@
 
 ![](https://github.com/projetEphec2/TFE/blob/master/tfe/figprocedureInstallationAppliance.png)
 
+# B- Mise en Place de l'architecture Réseau
 
 
+![architecture réseau](https://github.com/projetEphec2/TFE/blob/master/tfe/architecture%20d%C3%A9finitive.PNG)
 
+# C- Etat des périphériques 
+
+![périphériques](https://github.com/projetEphec2/TFE/blob/master/gns3/etats.PNG)
