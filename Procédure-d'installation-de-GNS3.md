@@ -32,5 +32,7 @@ Choisissez la VM correspondante, VMware Workstation dans notre cas.
 * Cliquez sur Refresh et GNS3 VM apparaît dans VM name. S’il n’apparait pas, c’est que GNS3 n’arrive pas à communiquer avec VMware. Dans ce cas, le mieux est de redémarrer votre ordinateur et de retenter.
 
 * Cliquez sur Apply.
+![](https://github.com/projetEphec2/TFE/blob/master/gns3/linkerGns3.PNG)
 
 Si la configuration est bonne, GNS3 VM se lance automatiquement.
+https://github.com/projetEphec2/TFE/blob/master/gns3/serveursLinker.PNG
