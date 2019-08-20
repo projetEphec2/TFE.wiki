@@ -1,0 +1,43 @@
+# Installation de Zabbix
+
+## A- Zabbix server 
+ il faut se rendre sur le site officiel de zabbix https://www.zabbix.com/download?zabbix=4.2&os_distribution=ubuntu&os_version=16.04_xenial&db=mysql
+
+
+![zabbix](https://github.com/projetEphec2/TFE/blob/master/annexes/choisirLaPlateforme.PNG)
+
+la procédure suivante est identique pour les deux serveurs ZS1 et ZS2 il est important de bien suivre chacune des étapes ci-après
+
+### a- Installer le référentiel Zabbix
+
+wget https://repo.zabbix.com/zabbix/4.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_4.2-2+xenial_all.deb
+dpkg -i zabbix-release_4.2-2+xenial_all.deb
+apt update
+
+### b- Installer le serveur Zabbix, frontend, agent
+
+apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-agent
+
+### c- créer la base de données
+mysql -uroot -p
+password
+mysql> create database zabbix character set utf8 collate utf8_bin;
+mysql> grant all privileges on zabbix.* to zabbix@'%' identified by 'password';
+mysql> quit;
+
+Nb: remplacer password par un mot de passe que vous créerez 
+'%' pour permettre à n'importe quelle ip et utilisateur  du réseau de se connecter depuis n'importe où à la base de données.
+### d- Configurer la base de données pour le serveur Zabbix
+Editez le fichier /etc/zabbix/zabbix_server.conf
+DBPassword=password  mot de passe créer pour la base de données
+
+### e- Configurer PHP pour l'interface Zabbix
+Editez le fichier:
+
+ nano /etc/zabbix/apache.conf  'dé-commentez et définissez le fuseau horaire qui vous convient'.
+php_value date.timezone Europe/Riga
+
+### f-Démarrer les processus serveur et agent Zabbix
+
+systemctl restart zabbix-server zabbix-agent apache2
+ systemctl enable zabbix-server zabbix-agent apache2
