@@ -19,7 +19,7 @@ la procédure suivante est identique pour les deux serveurs ZS1 et ZS2 il est im
 
 apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-agent
 
-### c- créer la base de données
+### c- Créer la base de données
 * mysql -uroot -p
 * password
 * mysql> create database zabbix character set utf8 collate utf8_bin;
@@ -58,29 +58,29 @@ Pour optimiser les requêtes DNS et éviter les faux positifs, nous devons confi
 * #systemctl enable pcsd.service
 * #start pcsd.service
 
-### b- identification et authentifications des différents noeuds
+### b- Identification et authentifications des différents noeuds
 * #pcs cluster auth zabbix1-node01  zabbix2-node02
 * #Username: hacluster
 
-### d- créer le cluster zabbixserver
+### d- Créer le cluster zabbixserver
 sudo pcs cluster setup --name zabbixserver zabbix1-node01 zabbix2-node02
 
-### e-démarrer le cluster 
+### e-Démarrer le cluster 
 sudo pcs cluster start --all
 
-### f-configurtaion  corosync
+### f-Configurtaion  corosync
 sur les deux serveurs , modifiez cela en modifiant /etc/default/corosync .
 * nano /etc/default/corosync
 * START=yes
 * nano /etc/corosync/corosync.conf
 ![u](https://github.com/projetEphec2/TFE/blob/master/pacemaker/corosync.PNG)
 
-### g-démarrer pacemaker et corosync
+### g-Démarrer pacemaker et corosync
 
 * #systemctl enable corosync.service
 * #systemctl enable pacemaker.service
 
-### h- vérification des fonctionnalités
+### h- Vérification des fonctionnalités
 
 * #sudo pcs status cluster
 ![f](https://github.com/projetEphec2/TFE/blob/master/pacemaker/statusCluster.PNG)
