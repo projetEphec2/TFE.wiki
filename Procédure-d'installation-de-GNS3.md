@@ -35,4 +35,4 @@ Choisissez la VM correspondante, VMware Workstation dans notre cas.
 ![](https://github.com/projetEphec2/TFE/blob/master/gns3/linkerGns3.PNG)
 
 Si la configuration est bonne, GNS3 VM se lance automatiquement.
-https://github.com/projetEphec2/TFE/blob/master/gns3/serveursLinker.PNG
+![etats](https://github.com/projetEphec2/TFE/blob/master/gns3/serveursLinker.PNG)
