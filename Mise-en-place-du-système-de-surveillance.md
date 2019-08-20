@@ -10,20 +10,20 @@ la procédure suivante est identique pour les deux serveurs ZS1 et ZS2 il est im
 
 ### a- Installer le référentiel Zabbix
 
-wget https://repo.zabbix.com/zabbix/4.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_4.2-2+xenial_all.deb
-dpkg -i zabbix-release_4.2-2+xenial_all.deb
-apt update
+* #wget https://repo.zabbix.com/zabbix/4.2/ubuntu/pool/main/z/zabbix-release/zabbix-release_4.2-2+xenial_all.deb
+* #dpkg -i zabbix-release_4.2-2+xenial_all.deb
+* #apt update
 
 ### b- Installer le serveur Zabbix, frontend, agent
 
 apt -y install zabbix-server-mysql zabbix-frontend-php zabbix-agent
 
 ### c- créer la base de données
-mysql -uroot -p
-password
-mysql> create database zabbix character set utf8 collate utf8_bin;
-mysql> grant all privileges on zabbix.* to zabbix@'%' identified by 'password';
-mysql> quit;
+* mysql -uroot -p
+* password
+* mysql> create database zabbix character set utf8 collate utf8_bin;
+* mysql> grant all privileges on zabbix.* to zabbix@'%' identified by 'password';
+* mysql> quit;
 
 Nb: remplacer password par un mot de passe que vous créerez 
 '%' pour permettre à n'importe quelle ip et utilisateur  du réseau de se connecter depuis n'importe où à la base de données.
@@ -40,4 +40,4 @@ php_value date.timezone Europe/Riga
 ### f-Démarrer les processus serveur et agent Zabbix
 
 systemctl restart zabbix-server zabbix-agent apache2
- systemctl enable zabbix-server zabbix-agent apache2
+systemctl enable zabbix-server zabbix-agent apache2
