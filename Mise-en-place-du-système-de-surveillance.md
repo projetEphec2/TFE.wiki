@@ -39,5 +39,5 @@ php_value date.timezone Europe/Riga
 
 ### f-Démarrer les processus serveur et agent Zabbix
 
-systemctl restart zabbix-server zabbix-agent apache2
-systemctl enable zabbix-server zabbix-agent apache2
+* #systemctl restart zabbix-server zabbix-agent apache2
+* #systemctl enable zabbix-server zabbix-agent apache2
