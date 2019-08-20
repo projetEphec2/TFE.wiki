@@ -1,4 +1,4 @@
-# A- Pfsense
+#  Pfsense
 
 1. Créer l'infrastructure de certificat
 1. Configurer OpenVPN sur PFSense
@@ -38,3 +38,5 @@ Suivant Sélectionnez l'autorité de certification et cliquez sur ' Suivant '. S
 
 ![f](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard5.PNG)
 
+## C- Ajout d'un user
+![an](https://github.com/projetEphec2/TFE/blob/master/annexes/openvpn.PNG)
