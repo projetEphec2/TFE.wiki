@@ -1,6 +1,6 @@
 # Surveillance
 
-a- Ajout d'un hote 
+a- Ajout d'un hôte 
 
 ![u](https://github.com/projetEphec2/TFE/blob/master/annexes/ajoutHost1.PNG)
 
