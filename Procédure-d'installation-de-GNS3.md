@@ -1,12 +1,12 @@
 
 # A- Telecharger Gns3
 
-* 1. Téléchargez GNS3 VM https://www.gns3.com/
-* 1. Rendez-vous sur le site de GNS3.
+* Téléchargez GNS3 VM https://www.gns3.com/
+* Rendez-vous sur le site de GNS3.
 
-* 1. Cliquez sur Download.
+* Cliquez sur Download.
 
-* 1. Puis sur Download VM for GNS3.
+* Puis sur Download VM for GNS3.
 
 Choisissez la VM correspondante, VMware Workstation dans notre cas.
 
