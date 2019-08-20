@@ -22,7 +22,7 @@ Nous allons utiliser l'assistant de configuration OpenVPN pour cette étape. Pou
 Nous devons maintenant sélectionner le type de serveur. Dans la liste déroulante fournie, sélectionnez " Accès utilisateur local " puis cliquez sur " Suivant ".
 
  
-https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard1.PNG
+![h](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard1.PNG)
 
 Suivant Sélectionnez l'autorité de certification et cliquez sur ' Suivant '. Si vous n'en avez pas créé un, suivez les étapes ci-dessus.
 ![certA](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard2.PNG)
@@ -31,5 +31,5 @@ Suivant Sélectionnez l'autorité de certification et cliquez sur ' Suivant '. S
 
 ![y](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard4.PNG)
 
-https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard5.PNG
+![f](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard5.PNG)
 
