@@ -4,6 +4,8 @@
 1. Configurer OpenVPN sur PFSense
 1. Configurer l'accès au client
 
+-------------------------------------OpenVpn------------------------------------------
+
 ## A- Création d'une autorité de certification sur PFSense
 La première étape du processus consiste à accéder au gestionnaire de certificats PFSense intégré.
 
@@ -40,3 +42,25 @@ Suivant Sélectionnez l'autorité de certification et cliquez sur ' Suivant '. S
 
 ## C- Ajout d'un client OpenVpn
 ![an](https://github.com/projetEphec2/TFE/blob/master/annexes/openvpn.PNG)
+
+------------------------------------installation de IPSEC entre les deux Firewall-----------------------------------------
+
+Une fois connecté à l’interface web de PfSense avec l’utilisateur et mot de passe par défaut, se rendre dans l’onglet VPN>IPSEC puis sur ADD pour ajouter un nouveau tunnel IPSEC. Une fois les paramètres IP renseignés au niveau de l’interface WAN, il suivra une phase d’authentification qui permettra son paramétrage. 
+
+* Négociation mode : Agressive
+* My identifier : Peer IP address + IP Wan FW1
+* Pre-Shared Key : Clé d’authentification qui sera a entrée sur nos 2 FW.
+* Encryption Algorithm : AES
+* Hash : SHA256
+Cette phase une fois terminée, nous pouvons poursuivre avec la phase deux en renseignant les champs suivants.
+* Mode : Tunnel IPv4
+* Local Network : LAN + Addresse IP Lan
+* Remote network : Network
+* Protocol : ESP
+* Encryption Algorithms : AES
+* Hash Algorithms : SHA256
+
+Ensuite, nous permmettrons la connexion au firewall, en activant au niveau des deux pfsenses les protocoles TPC/UDP et dans l’interface / WAN décocher les deux cases Reserved Network afin d’autoriser les connexions sur le WAN. Nous nous sommes rendus ensuite sur l’onglet status>IPSEC pour mettre en marche le tunnel IPSEC.
+
+
+![ipsec](https://github.com/projetEphec2/TFE/blob/master/annexes/ipsec.JPG)
