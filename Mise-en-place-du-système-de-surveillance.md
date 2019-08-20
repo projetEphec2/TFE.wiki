@@ -1,6 +1,7 @@
-# Installation de Zabbix
+# Installation de Zabbix et de ces composantes
 
-## A- Zabbix server 
+## A- Zabbix server ,zabbix agent, zabbix frontend, mysql
+
  il faut se rendre sur le site officiel de zabbix https://www.zabbix.com/download?zabbix=4.2&os_distribution=ubuntu&os_version=16.04_xenial&db=mysql
 
 
@@ -45,3 +46,43 @@ php_value date.timezone Europe/Riga
 
 ![ce](https://github.com/projetEphec2/TFE/blob/master/annexes/zabbixServer.PNG)
 
+## C- Configurer le stimulateur cardiaque ( pacemaker, corosync et failover)
+
+Pour optimiser les requêtes DNS et éviter les faux positifs, nous devons configurer notre /etc/hosts
+![r](https://github.com/projetEphec2/TFE/blob/master/annexes/configuration%20des%20noeuds.PNG)
+
+### a- Installer un stimulateur cardiaque sur les deux serveurs
+
+* #install pacemaker pcs -y
+* #hacluster
+* #systemctl enable pcsd.service
+* #start pcsd.service
+
+### b- identification et authentifications des différents noeuds
+* #pcs cluster auth zabbix1-node01  zabbix2-node02
+* #Username: hacluster
+
+### d- créer le cluster zabbixserver
+sudo pcs cluster setup --name zabbixserver zabbix1-node01 zabbix2-node02
+
+### e-démarrer le cluster 
+sudo pcs cluster start --all
+
+### f-configurtaion  corosync
+sur les deux serveurs , modifiez cela en modifiant /etc/default/corosync .
+* nano /etc/default/corosync
+* START=yes
+* nano /etc/corosync/corosync.conf
+![u](https://github.com/projetEphec2/TFE/blob/master/pacemaker/corosync.PNG)
+
+### g-démarrer pacemaker et corosync
+
+* #systemctl enable corosync.service
+* #systemctl enable pacemaker.service
+
+### h- vérification des fonctionnalités
+
+* #sudo pcs status cluster
+![f](https://github.com/projetEphec2/TFE/blob/master/pacemaker/statusCluster.PNG)
+* #sudo pcs status nodes
+![y](https://github.com/projetEphec2/TFE/blob/master/pacemaker/statusNodes.PNG)
