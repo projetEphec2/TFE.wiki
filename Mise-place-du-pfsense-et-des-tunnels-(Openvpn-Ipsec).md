@@ -4,7 +4,7 @@
 1. Configurer OpenVPN sur PFSense
 1. Configurer l'accès au client
 
--------------------------------------OpenVpn------------------------------------------
+-------------------------------------OpenVpn pour la connexion d'un client------------------------------------------
 
 ## A- Création d'une autorité de certification sur PFSense
 La première étape du processus consiste à accéder au gestionnaire de certificats PFSense intégré.
