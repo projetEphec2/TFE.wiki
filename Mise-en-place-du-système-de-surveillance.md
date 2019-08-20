@@ -37,7 +37,11 @@ Editez le fichier:
  nano /etc/zabbix/apache.conf  'dé-commentez et définissez le fuseau horaire qui vous convient'.
 php_value date.timezone Europe/Riga
 
+![cv](https://github.com/projetEphec2/TFE/blob/master/annexes/zabbixFrontend.PNG)
 ### f-Démarrer les processus serveur et agent Zabbix
 
 * #systemctl restart zabbix-server zabbix-agent apache2
 * #systemctl enable zabbix-server zabbix-agent apache2
+
+![ce](https://github.com/projetEphec2/TFE/blob/master/annexes/zabbixServer.PNG)
+
