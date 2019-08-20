@@ -38,5 +38,5 @@ Suivant Sélectionnez l'autorité de certification et cliquez sur ' Suivant '. S
 
 ![f](https://github.com/projetEphec2/TFE/blob/master/pfsense/wizard5.PNG)
 
-## C- Ajout d'un user
+## C- Ajout d'un client OpenVpn
 ![an](https://github.com/projetEphec2/TFE/blob/master/annexes/openvpn.PNG)
